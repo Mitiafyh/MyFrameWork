@@ -92,7 +92,7 @@ public class FrontControllerServlet extends HttpServlet {
                     instanceControleur = classeDuControleur.getDeclaredConstructor().newInstance();
                     controlleurSingleton.put(classeDuControleur, instanceControleur);
                     System.out.println("[NOUVELLE INSTANCE] pour : " + classeDuControleur.getName());
-                }else{
+                } else {
                     System.out.println("[RÉUTILISATION DE L' INSTANCE] de : " + classeDuControleur.getName());
                 }
 
@@ -124,7 +124,8 @@ public class FrontControllerServlet extends HttpServlet {
                     } else if (param.getType() == String.class || param.getType() == Integer.class
                             || param.getType() == int.class || param.getType() == double.class
                             || param.getType() == Double.class || param.getType() == Boolean.class
-                            || param.getType() == boolean.class) {
+                            || param.getType() == boolean.class || param.getType() == java.sql.Date.class
+                            || param.getType() == java.util.Date.class || param.getType() == java.time.LocalDate.class) {
                         arguments[i] = utilitaire.ConvertType(request.getParameter(nomParam), param.getType());
                     } else if (List.class.isAssignableFrom(param.getType())) {
 
@@ -154,10 +155,11 @@ public class FrontControllerServlet extends HttpServlet {
                         }
                         List<Object> listeObjets = new ArrayList<>();
                         for (int index : indices) {
-                            if (itemClass == String.class || itemClass == Integer.class
-                                    || itemClass == int.class || itemClass == double.class
-                                    || itemClass == Double.class || itemClass == Boolean.class
-                                    || itemClass == boolean.class) {
+                                    if (itemClass == String.class || itemClass == Integer.class
+                                            || itemClass == int.class || itemClass == double.class
+                                            || itemClass == Double.class || itemClass == Boolean.class
+                                            || itemClass == boolean.class || itemClass == java.sql.Date.class
+                                            || itemClass == java.util.Date.class || itemClass == java.time.LocalDate.class) {
 
                                 String cle1 = prefixeParam + "[" + index + "]";
                                 String cle2 = prefixeClasse + "[" + index + "]";

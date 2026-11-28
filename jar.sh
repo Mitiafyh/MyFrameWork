@@ -3,7 +3,7 @@ set -e
 
 APP_NAME="MyFrameWork"
 PATH_FRAMEWORK="/home/fiorenantsoa/Documents/GitHub/MyFrameWork"
-PATH_APP_TEST="/home/fiorenantsoa/Documents/GitHub/AppTestMyFramework"
+PATH_APP_TEST="/home/fiorenantsoa/Documents/GitHub/Projet_extra"
 PATH_TOMCAT="/home/fiorenantsoa/Documents/tomcat/tomcat"
 
 cd $PATH_FRAMEWORK

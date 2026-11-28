@@ -99,15 +99,33 @@ public class Utilitaire {
     }
 
     public Object ConvertType(String param, Class<?> type) throws ServletException {
-        if (type == String.class) {
-            return param;
-        } else if (type == int.class || type == Integer.class) {
-            return Integer.parseInt(param);
-        } else if (type == double.class || type == Double.class) {
-            return Double.parseDouble(param);
-        } else if (type == boolean.class || type == Boolean.class) {
-            return Boolean.parseBoolean(param);
+        if (param == null || param.trim().isEmpty()) {
+            return null;
         }
+
+        String value = param.trim();
+        try {
+            if (type == String.class) {
+                return param;
+            } else if (type == int.class || type == Integer.class) {
+                return Integer.parseInt(value);
+            } else if (type == double.class || type == Double.class) {
+                return Double.parseDouble(value);
+            } else if (type == boolean.class || type == Boolean.class) {
+                return Boolean.parseBoolean(value);
+            } else if (type == java.sql.Date.class) {
+                // Format attendu : yyyy-MM-dd (ex. "2000-04-15")
+                return java.sql.Date.valueOf(value);
+            } else if (type == java.util.Date.class) {
+                return new java.util.Date(java.sql.Date.valueOf(value).getTime());
+            } else if (type == java.time.LocalDate.class) {
+                return java.time.LocalDate.parse(value);
+            }
+        } catch (IllegalArgumentException | java.time.format.DateTimeParseException e) {
+            throw new ServletException(
+                    "Erreur de conversion de '" + param + "' vers " + type.getSimpleName(), e);
+        }
+
         return null;
     }
 
@@ -209,7 +227,8 @@ public class Utilitaire {
             boolean isSimple = typeChamp == String.class || typeChamp == Integer.class
                     || typeChamp == int.class || typeChamp == double.class
                     || typeChamp == Double.class || typeChamp == Boolean.class
-                    || typeChamp == boolean.class;
+                    || typeChamp == boolean.class || typeChamp == java.sql.Date.class
+                    || typeChamp == java.util.Date.class || typeChamp == java.time.LocalDate.class;
 
             boolean isMapFile = typeChamp == MapFile.class;
 
@@ -239,6 +258,8 @@ public class Utilitaire {
                     String cle1 = basePrefix + "." + nomChamp + "." + nomSousChamp;
                     String cle2 = basePrefix + "_" + nomChamp + "_" + nomSousChamp;
                     String cle3 = basePrefix + "[" + nomChamp + "][" + nomSousChamp + "]";
+                    String cle4 = nomChamp + "." + nomSousChamp;
+                    String cle5 = nomChamp + "_" + nomSousChamp;
 
                     String valeur = null;
                     if (request.getParameterMap().containsKey(cle1)) {
@@ -247,6 +268,10 @@ public class Utilitaire {
                         valeur = request.getParameter(cle2);
                     } else if (request.getParameterMap().containsKey(cle3)) {
                         valeur = request.getParameter(cle3);
+                    } else if (request.getParameterMap().containsKey(cle4)) {
+                        valeur = request.getParameter(cle4);
+                    } else if (request.getParameterMap().containsKey(cle5)) {
+                        valeur = request.getParameter(cle5);
                     }
 
                     if (valeur != null) {
