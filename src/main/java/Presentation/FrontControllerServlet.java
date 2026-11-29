@@ -70,6 +70,17 @@ public class FrontControllerServlet extends HttpServlet {
         if (path == null || path.equals("/")) {
             path = request.getServletPath();
         }
+        // Laisser Tomcat servir les ressources statiques (CSS, JS, images, fonts)
+        if (path != null && (path.startsWith("/css/") || path.startsWith("/js/") || path.startsWith("/images/")
+                || path.endsWith(".css") || path.endsWith(".js") || path.endsWith(".png")
+                || path.endsWith(".jpg") || path.endsWith(".jpeg") || path.endsWith(".gif")
+                || path.endsWith(".svg") || path.endsWith(".ico"))) {
+            RequestDispatcher defaultDispatcher = getServletContext().getNamedDispatcher("default");
+            if (defaultDispatcher != null) {
+                defaultDispatcher.forward(request, response);
+                return;
+            }
+        }
 
         HttpMethod requestMethod = HttpMethod.valueOf(request.getMethod().toUpperCase());
         UrlMethod urlMethod = new UrlMethod(path, requestMethod);
